@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingwa Sokoni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary: #2ecc71;  /* Green */
+            --secondary: #f39c12; /* Orange */
+            --accent: #3498db;   /* Blue */
+            --dark: #2c3e50;     /* Dark blue */
+            --light: #ecf0f1;    /* Light gray */
+            --danger: #e74c3c;   /* Red */
+            --success: #27ae60;  /* Dark green */
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fdfdbe;
+            color: #7da9face;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+
+        /* Header with user profile */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            color: #fdef7fe1;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Balance Cards */
+        .balance-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .balance-card {
+            background: #090809;
+            border-radius: 12px;
+            color:  #faf0d0;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .balance-value {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+
+        .balance-label {
+            font-size: 20px;
+            color: #f9d753;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            background: #fffc6a;
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .nav-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Content Sections */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 20px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Data Bundles */
+        .data-bundles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .bundle-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bundle-card.popular::after {
+            content: "POPULAR";
+            position: absolute;
+            top: 8px;
+            right: -25px;
+            background: var(--secondary);
+            color: white;
+            padding: 2px 25px;
+            font-size: 10px;
+            transform: rotate(45deg);
+        }
+
+        .bundle-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bundle-details {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .bundle-price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: black;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #95a5a6;
+            text-decoration: none;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+
+        .bottom-nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #07080c;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #d3f1a1f2;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 16px;
+            background: #ff9d2be7;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 16px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        /* Transaction History */
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+            cursor: pointer;
+        }
+
+        .transaction-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(46, 204, 113, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--primary);
+        }
+
+        .transaction-details {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .transaction-date {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .amount-positive {
+            color: var(--success);
+        }
+
+        .amount-negative {
+            color: var(--danger);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .whatsapp-float:active {
+            transform: scale(0.95);
+        }
+
+        /* Full Page Sections */
+        .full-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #caffaa;
+            z-index: 1001;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .full-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .full-page-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .close-full-page {
+            font-size: 24px;
+            color: #95a5a6;
+            cursor: pointer;
+        }
+
+        /* Profile Settings */
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f2d3fdf1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #7f8c8d;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar .upload-icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .profile-name {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            padding: 32px 32px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            background-color:#ffd2407a;
+        }
+
+        .settings-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(46, 204, 113, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .settings-info {
+            flex: 1;
+        }
+
+        .settings-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .settings-desc {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        .settings-arrow {
+            color: #95a5a6;
+        }
+
+        /* Referral Program */
+        .referral-card {
+            background: #ffdc2bc7;
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .referral-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .referral-code {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .referral-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .referral-stat {
+            text-align: center;
+        }
+
+        .referral-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .referral-stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .referral-steps {
+            margin: 25px 0;
+        }
+
+        .referral-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .referral-step-number {
+            width: 24px;
+            height: 24px;
+            background: #ffc755;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Digital Banners */
+        .banner {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            position: relative;
+            padding:25px;
+        }
+
+        .banner img {
+            width: 100%;
+            display: block;
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3px;
+            background: green;
+            color: #15ffa1fe;
+        }
+
+        .banner-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .banner-text {
+            font-size: 19px;
+            color:#eaffea;
+        }
+
+        /* Edit Profile Modal */
+        .edit-profile-form {
+            margin-top: 20px;
+        }
+
+        .avatar-upload {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin: 0 auto 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Logout Confirmation */
+        .logout-confirm {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logout-icon {
+            font-size: 50px;
+            color: var(--danger);
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 360px) {
+            .balance-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .data-bundles {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <h1>Soko Poa</h1>
+            <div class="user-profile" onclick="openModal('profileModal')">
+                <div class="user-avatar">
+                    <img id="headerAvatar" src="https://via.placeholder.com/40" alt="User Avatar">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Balance Cards -->
+        <div class="balance-cards">
+            <div class="balance-card">
+                <div class="balance-value" id="walletBalance">KSH 10</div>
+                <div class="balance-label">Wallet Balance</div>
+            </div>
+            <div class="balance-card">
+                <div class="balance-value" id="pointsBalance">0</div>
+                <div class="balance-label">Reward Points</div>
+            </div>
+            <div class="balance-card">
+                <div class="balance-value" id="bonusBalance">KSH 0</div>
+                <div class="balance-label">Bonus Cash</div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="main-nav">
+            <div class="nav-item" onclick="openModal('airtimeModal')">
+                <div class="nav-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="nav-label">Buy Airtime</div>
+            </div>
+            <div class="nav-item" onclick="openModal('dataModal')">
+                <div class="nav-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="nav-label">Buy Data</div>
+            </div>
+            <div class="nav-item" onclick="openModal('depositModal')">
+                <div class="nav-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="nav-label">Deposit</div>
+            </div>
+            <div class="nav-item" onclick="openModal('referModal')">
+                <div class="nav-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="nav-label">Refer & Earn</div>
+            </div>
+        </div>
+
+        <!-- Digital Banner -->
+        <div class="banner">
+            <img src="https://via.placeholder.com/600x200/2ecc71/ffffff?text=Double+Points+Friday" alt="Special Offer">
+            <div class="banner-content">
+                <div class="banner-title">Double Points Friday</div>
+                <div class="banner-text">Earn 10 points for every purchase today!</div>
+            </div>
+        </div>
+
+        <!-- Data Bundles -->
+        <h2 class="section-title">
+            <i class="fas fa-database"></i> Popular Data Bundles
+        </h2>
+        <div class="data-bundles">
+            <div class="bundle-card">
+                <div class="bundle-name">Daily 100MB</div>
+                <div class="bundle-details">Valid for 24 hours</div>
+                <div class="bundle-price">KSH 50</div>
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="openBundlePurchase('Daily 100MB', 50)">Buy Now</button>
+            </div>
+            <div class="bundle-card popular">
+                <div class="bundle-name">Weekly 500MB</div>
+                <div class="bundle-details">Valid for 7 days</div>
+                <div class="bundle-price">KSH 100</div>
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="openBundlePurchase('Weekly 500MB', 100)">Buy Now</button>
+            </div>
+            <div class="bundle-card">
+                <div class="bundle-name">Monthly 1GB</div>
+                <div class="bundle-details">Valid for 30 days</div>
+                <div class="bundle-price">KSH 500</div>
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="openBundlePurchase('Monthly 1GB', 500)">Buy Now</button>
+            </div>
+            <div class="bundle-card">
+                <div class="bundle-name">Monthly 5GB</div>
+                <div class="bundle-details">Valid for 30 days</div>
+                <div class="bundle-price">KSH 1000</div>
+                <button class="btn btn-primary" style="margin-top: 10px;" onclick="openBundlePurchase('Monthly 5GB', 1000)">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <h2 class="section-title">
+            <i class="fas fa-history"></i> Recent Transactions
+        </h2>
+        <div id="recentTransactions">
+            <!-- Transactions will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" onclick="showHomePage()">
+            <div class="bottom-nav-icon">
+                <i class="fas fa-home"></i>
+            </div>
+            <div>Home</div>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showTransactionsPage()">
+            <div class="bottom-nav-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <div>Transactions</div>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showReferralPage()">
+            <div class="bottom-nav-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div>Rewards</div>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showSettingsPage()">
+            <div class="bottom-nav-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <div>Settings</div>
+        </a>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Full Page Sections -->
+    <!-- Transactions Page -->
+    <div class="full-page" id="transactionsPage">
+        <div class="full-page-header">
+            <div class="full-page-title">Transaction History</div>
+            <div class="close-full-page" onclick="showHomePage()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div id="allTransactions">
+            <!-- All transactions will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div class="full-page" id="settingsPage">
+        <div class="full-page-header">
+            <div class="full-page-title">Profile Settings</div>
+            <div class="close-full-page" onclick="showHomePage()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="profile-avatar" onclick="document.getElementById('avatarInput').click()">
+            <img id="profileAvatar" src="https://via.placeholder.com/100" alt="Profile Picture">
+            <div class="upload-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <input type="file" id="avatarInput" class="file-input" accept="image/*" onchange="uploadProfilePicture(event)">
+        </div>
+        <div class="profile-name" id="profileName">John Doe</div>
+        
+        <div class="settings-item" onclick="openEditProfileModal()">
+            <div class="settings-icon">
+                <i class="fas fa-user-edit"></i>
+            </div>
+            <div class="settings-info">
+                <div class="settings-title">Edit Profile</div>
+                <div class="settings-desc">Update your personal information</div>
+            </div>
+            <i class="fas fa-chevron-right settings-arrow"></i>
+        </div>
+        
+        <div class="settings-item" onclick="openSecuritySettings()">
+            <div class="settings-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="settings-info">
+                <div class="settings-title">Security</div>
+                <div class="settings-desc">Change password and security settings</div>
+            </div>
+            <i class="fas fa-chevron-right settings-arrow"></i>
+        </div>
+        
+        <div class="settings-item" onclick="openNotificationSettings()">
+            <div class="settings-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="settings-info">
+                <div class="settings-title">Notifications</div>
+                <div class="settings-desc">Manage notification preferences</div>
+            </div>
+            <i class="fas fa-chevron-right settings-arrow"></i>
+        </div>
+        
+        <div class="settings-item" onclick="openHelpSupport()">
+            <div class="settings-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="settings-info">
+                <div class="settings-title">Help & Support</div>
+                <div class="settings-desc">Get help with the app</div>
+            </div>
+            <i class="fas fa-chevron-right settings-arrow"></i>
+        </div>
+        
+        <div class="settings-item"" onclick="confirmLogout()">
+            <div class="settings-icon" style="color: var(--danger); background-color: rgba(231, 76, 60, 0.1);">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="settings-info">
+                <div class="settings-title">Logout</div>
+                <div class="settings-desc">Sign out of your account</div>
+            </div>
+            <i class="fas fa-chevron-right settings-arrow"></i>
+        </div>
+    </div>
+
+    <!-- Referral Page -->
+    <div class="full-page" id="referralPage">
+        <div class="full-page-header">
+            <div class="full-page-title">Referral Program</div>
+            <div class="close-full-page" onclick="showHomePage()">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <div class="referral-card">
+            <div class="referral-title">Invite Friends & Earn</div>
+            <p>Get 100 points for every friend who joins and makes their first purchase</p>
+            <div class="referral-code">BINGWA123</div>
+            <button class="btn btn-outline" style="background: white; color: var(--primary);" onclick="shareReferralCode()">Share Referral Code</button>
+        </div>
+        
+        <div class="referral-stats">
+            <div class="referral-stat">
+                <div class="referral-stat-value" id="totalReferrals">0</div>
+                <div class="referral-stat-label">Friends Joined</div>
+            </div>
+            <div class="referral-stat">
+                <div class="referral-stat-value" id="referralPoints">0</div>
+                <div class="referral-stat-label">Points Earned</div>
+            </div>
+            <div class="referral-stat">
+                <div class="referral-stat-value" id="referralBonus">0</div>
+                <div class="referral-stat-label">Bonus Cash</div>
+            </div>
+        </div>
+        
+        <h3 class="section-title">How it works</h3>
+        
+        <div class="referral-steps">
+            <div class="referral-step">
+                <div class="referral-step-number">1</div>
+                <div>
+                    <div class="settings-title">Share your referral code</div>
+                    <div class="settings-desc">Send your unique code to friends via WhatsApp, SMS, or social media</div>
+                </div>
+            </div>
+            
+            <div class="referral-step">
+                <div class="referral-step-number">2</div>
+                <div>
+                    <div class="settings-title">Friend signs up</div>
+                    <div class="settings-desc">Your friend registers using your referral code</div>
+                </div>
+            </div>
+            
+            <div class="referral-step">
+                <div class="referral-step-number">3</div>
+                <div>
+                    <div class="settings-title">Friend makes first purchase</div>
+                    <div class="settings-desc">Your friend buys airtime, data or makes a deposit</div>
+                </div>
+            </div>
+            
+            <div class="referral-step">
+                <div class="referral-step-number">4</div>
+                <div>
+                    <div class="settings-title">You earn rewards</div>
+                    <div class="settings-desc">Get 100 points added to your account instantly</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" style="margin-top: 20px;" onclick="shareReferralCode()">Invite Friends Now</button>
+    </div>
+
+    <!-- Airtime Purchase Modal -->
+    <div class="modal" id="airtimeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Buy Airtime</div>
+                <button class="close-modal" onclick="closeModal('airtimeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="airtimePhone" placeholder="254712345678" value="254">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount (KSH)</label>
+                    <input type="number" class="form-control" id="airtimeAmount" placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-control" id="airtimePaymentMethod">
+                        <option value="wallet">Wallet Balance</option>
+                        <option value="mpesa">M-Pesa</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('airtimeModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="purchaseAirtime()">Buy Airtime</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Bundle Purchase Modal -->
+    <div class="modal" id="dataModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Buy Data Bundle</div>
+                <button class="close-modal" onclick="closeModal('dataModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="dataPhone" placeholder="254712345678" value="254">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Bundle</label>
+                    <select class="form-control" id="dataBundle">
+                        <option value="">Select a bundle</option>
+                        <option value="Daily 50MB">Daily 50MB - KSH 20</option>
+                        <option value="Daily 100MB">Daily 100MB - KSH 50</option>
+                        <option value="Weekly 500MB">Weekly 500MB - KSH 100</option>
+                        <option value="Monthly 1GB">Monthly 1GB - KSH 500</option>
+                        <option value="Monthly 5GB">Monthly 5GB - KSH 1000</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-control" id="dataPaymentMethod">
+                        <option value="wallet">Wallet Balance</option>
+                        <option value="mpesa">M-Pesa</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('dataModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="purchaseData()">Buy Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Deposit to Wallet</div>
+                <button class="close-modal" onclick="closeModal('depositModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Amount (KSH)</label>
+                    <input type="number" class="form-control" id="depositAmount" placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">M-Pesa Number</label>
+                    <input type="tel" class="form-control" id="depositPhone" placeholder="254712345678" value="254">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('depositModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="processDeposit()">Deposit Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">My Profile</div>
+                <button class="close-modal" onclick="closeModal('profileModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background-color: #eee; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;">
+                        <img id="modalAvatar" src="https://via.placeholder.com/80" alt="Profile Picture" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3 style="margin-top: 10px;" id="modalName">John Doe</h3>
+                    <p style="color: #7f8c8d; font-size: 14px;">Member since June 2023</p>
+                </div>
+                
+                <div class="settings-item">
+                    <div class="settings-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Email</div>
+                        <div class="settings-desc">johndoe@example.com</div>
+                    </div>
+                </div>
+                
+                <div class="settings-item">
+                    <div class="settings-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Phone</div>
+                        <div class="settings-desc">+254712345678</div>
+                    </div>
+                </div>
+                
+                <div class="settings-item">
+                    <div class="settings-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Location</div>
+                        <div class="settings-desc">Nairobi, Kenya</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="showSettingsPage()">Edit Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Edit Profile</div>
+                <button class="close-modal" onclick="closeModal('editProfileModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-upload">
+                    <div class="avatar-preview">
+                        <img id="editAvatarPreview" src="https://via.placeholder.com/100" alt="Profile Picture">
+                    </div>
+                    <button class="btn btn-outline" onclick="document.getElementById('editAvatarInput').click()">Change Photo</button>
+                    <input type="file" id="editAvatarInput" class="file-input" accept="image/*" onchange="previewEditProfilePicture(event)">
+                </div>
+                
+                <div class="edit-profile-form">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="editName" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="editEmail" value="johndoe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="editPhone" value="254712345678">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="editLocation" value="Nairobi, Kenya">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProfileChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Settings Modal -->
+    <div class="modal" id="securityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Security Settings</div>
+                <button class="close-modal" onclick="closeModal('securityModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" class="form-control" id="currentPassword" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm New Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm new password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('securityModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updatePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Settings Modal -->
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Notification Settings</div>
+                <button class="close-modal" onclick="closeModal('notificationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Email Notifications</label>
+                    <select class="form-control" id="emailNotifications">
+                        <option value="all">All notifications</option>
+                        <option value="important">Only important</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Push Notifications</label>
+                    <select class="form-control" id="pushNotifications">
+                        <option value="all">All notifications</option>
+                        <option value="important">Only important</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">SMS Notifications</label>
+                    <select class="form-control" id="smsNotifications">
+                        <option value="all">All notifications</option>
+                        <option value="important">Only important</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('notificationModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveNotificationSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help & Support Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Help & Support</div>
+                <button class="close-modal" onclick="closeModal('helpModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-item" onclick="openWhatsApp()">
+                    <div class="settings-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Chat with Support</div>
+                        <div class="settings-desc">Get instant help via WhatsApp</div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+                </div>
+                
+                <div class="settings-item" onclick="sendSupportEmail()">
+                    <div class="settings-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Email Support</div>
+                        <div class="settings-desc">support@sokopoa.com</div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+                </div>
+                
+                <div class="settings-item" onclick="callSupport()">
+                    <div class="settings-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">Call Support</div>
+                        <div class="settings-desc">+254 700678901 </div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+                </div>
+                
+                <div class="settings-item" onclick="openFAQ()">
+                    <div class="settings-icon">
+                        <i class="fas fa-question"></i>
+                    </div>
+                    <div class="settings-info">
+                        <div class="settings-title">FAQs</div>
+                        <div class="settings-desc">Frequently asked questions</div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-arrow"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Confirm Logout</div>
+                <button class="close-modal" onclick="closeModal('logoutModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="logout-confirm">
+                    <div class="logout-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h3>Are you sure you want to logout?</h3>
+                    <p>You'll need to sign in again to access your account.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('logoutModal')">Cancel</button>
+                <button class="btn btn-danger" onclick="logout()">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Modal -->
+    <div class="modal" id="referModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Refer & Earn</div>
+                <button class="close-modal" onclick="closeModal('referModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background-color: rgba(46, 204, 113, 0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-gift" style="font-size: 32px; color: var(--primary);"></i>
+                    </div>
+                    <h3 style="margin-top: 10px;">Earn Rewards</h3>
+                    <p>Invite friends to Bingwa Sokoni and earn points for every purchase they make</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Your Referral Code:</span>
+                        <strong>BINGWA123</strong>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="shareReferralCode()">Share Code</button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--primary);">0</div>
+                        <div style="font-size: 12px; color: #7f8c8d;">Friends Joined</div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--primary);">0</div>
+                        <div style="font-size: 12px; color: #7f8c8d;">Points Earned</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" style="width: 100%;" onclick="showReferralPage()">View Full Program</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Purchase Banner -->
+    <div class="banner" id="successBanner" style="display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 500px; z-index: 1100; animation: slideIn 0.5s forwards;">
+        <img src="https://via.placeholder.com/600x200/27ae60/ffffff?text=Purchase+Successful" alt="Success Banner">
+        <div class="banner-content">
+            <div class="banner-title" id="successBannerTitle">Success!</div>
+            <div class="banner-text" id="successBannerText">Your purchase was successful</div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize wallet balance with 10,000 KSH
+        let walletBalance = 10000.000;
+        let pointsBalance = 0;
+        let transactions = [];
+        let userProfile = {
+            name: "john doe",
+            email: "johndoe@example.com",
+            phone: "254712345678",
+            location: "Nairobi, Kenya",
+            avatar: "https://via.placeholder.com/100",
+            notifications: {
+                email: "all",
+                push: "all",
+                sms: "important"
+            }
+        };
+        
+        // Sample initial transactions
+        transactions.push({
+            id: 1,
+            type: 'deposit',
+            title: 'Initial Deposit',
+            amount: 10000,
+            date: new Date(),
+            icon: 'fa-wallet',
+            color: '#2ecc71'
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateBalances();
+            renderRecentTransactions();
+            renderAllTransactions();
+            updateProfileDisplay();
+            
+            // Set initial wallet balance
+            document.getElementById('walletBalance').textContent = `KSH ${walletBalance.toFixed(2)}`;
+        });
+        
+        function updateBalances() {
+            document.getElementById('walletBalance').textContent = `KSH ${walletBalance.toFixed(2)}`;
+            document.getElementById('pointsBalance').textContent = pointsBalance;
+        }
+        
+        function updateProfileDisplay() {
+            document.getElementById('profileName').textContent = userProfile.name;
+            document.getElementById('profileAvatar').src = userProfile.avatar;
+            document.getElementById('headerAvatar').src = userProfile.avatar;
+            document.getElementById('modalAvatar').src = userProfile.avatar;
+            document.getElementById('modalName').textContent = userProfile.name;
+        }
+        
+        function renderRecentTransactions() {
+            const container = document.getElementById('recentTransactions');
+            container.innerHTML = '';
+            
+            // Sort transactions by date (newest first)
+            const sortedTransactions = [...transactions].sort((a, b) => b.date - a.date);
+            
+            // Get last 3 transactions
+            const recentTransactions = sortedTransactions.slice(0, 3);
+            
+            if (recentTransactions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #95a5a6;">No recent transactions</p>';
+                return;
+            }
+            
+            recentTransactions.forEach(transaction => {
+                const transactionElement = document.createElement('div');
+                transactionElement.className = 'transaction-item';
+                transactionElement.onclick = () => showTransactionDetails(transaction);
+                
+                const iconColor = transaction.color || '#3498db';
+                
+                transactionElement.innerHTML = `
+                    <div class="transaction-details">
+                        <div class="transaction-icon" style="background-color: ${iconColor.replace(')', ', 0.1)').replace('rgb', 'rgba')}; color: ${iconColor}">
+                            <i class="fas ${transaction.icon || 'fa-exchange-alt'}"></i>
+                        </div>
+                        <div class="transaction-info">
+                            <div class="transaction-title">${transaction.title}</div>
+                            <div class="transaction-date">${formatDate(transaction.date)}</div>
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${transaction.amount > 0 ? 'amount-positive' : 'amount-negative'}">
+                        ${transaction.amount > 0 ? '+' : ''}KSH ${Math.abs(transaction.amount).toFixed(2)}
+                    </div>
+                `;
+                
+                container.appendChild(transactionElement);
+            });
+        }
+        
+        function renderAllTransactions() {
+            const container = document.getElementById('allTransactions');
+            container.innerHTML = '';
+            
+            // Sort transactions by date (newest first)
+            const sortedTransactions = [...transactions].sort((a, b) => b.date - a.date);
+            
+            if (sortedTransactions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #95a5a6; padding: 20px;">No transactions yet</p>';
+                return;
+            }
+            
+            sortedTransactions.forEach(transaction => {
+                const transactionElement = document.createElement('div');
+                transactionElement.className = 'transaction-item';
+                transactionElement.onclick = () => showTransactionDetails(transaction);
+                
+                const iconColor = transaction.color || '#3498db';
+                
+                transactionElement.innerHTML = `
+                    <div class="transaction-details">
+                        <div class="transaction-icon" style="background-color: ${iconColor.replace(')', ', 0.1)').replace('rgb', 'rgba')}; color: ${iconColor}">
+                            <i class="fas ${transaction.icon || 'fa-exchange-alt'}"></i>
+                        </div>
+                        <div class="transaction-info">
+                            <div class="transaction-title">${transaction.title}</div>
+                            <div class="transaction-date">${formatDate(transaction.date)}</div>
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${transaction.amount > 0 ? 'amount-positive' : 'amount-negative'}">
+                        ${transaction.amount > 0 ? '+' : ''}KSH ${Math.abs(transaction.amount).toFixed(2)}
+                    </div>
+                `;
+                
+                container.appendChild(transactionElement);
+            });
+        }
+        
+        function showTransactionDetails(transaction) {
+            let icon, color, action;
+            
+            switch(transaction.type) {
+                case 'deposit':
+                    icon = 'fa-wallet';
+                    color = '#2ecc71';
+                    action = 'Deposit';
+                    break;
+                case 'airtime':
+                    icon = 'fa-mobile-alt';
+                    color = '#e74c3c';
+                    action = 'Airtime Purchase';
+                    break;
+                case 'data':
+                    icon = 'fa-database';
+                    color = '#3498db';
+                    action = 'Data Purchase';
+                    break;
+                default:
+                    icon = 'fa-exchange-alt';
+                    color = '#f39c12';
+                    action = 'Transaction';
+            }
+            
+            alert(`${action}\n\n${transaction.title}\nAmount: KSH ${Math.abs(transaction.amount).toFixed(2)}\nDate: ${formatDate(transaction.date)}`);
+        }
+        
+        function formatDate(date) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return date.toLocaleDateString('en-US', options);
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function showHomePage() {
+            document.querySelector('.container').style.display = 'block';
+            document.getElementById('transactionsPage').style.display = 'none';
+            document.getElementById('settingsPage').style.display = 'none';
+            document.getElementById('referralPage').style.display = 'none';
+            
+            // Update active nav item
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('.bottom-nav-item:nth-child(1)').classList.add('active');
+        }
+        
+        function showTransactionsPage() {
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('transactionsPage').style.display = 'block';
+            document.getElementById('settingsPage').style.display = 'none';
+            document.getElementById('referralPage').style.display = 'none';
+            
+            // Update active nav item
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('.bottom-nav-item:nth-child(2)').classList.add('active');
+        }
+        
+        function showSettingsPage() {
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('transactionsPage').style.display = 'none';
+            document.getElementById('settingsPage').style.display = 'block';
+            document.getElementById('referralPage').style.display = 'none';
+            
+            // Update active nav item
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('.bottom-nav-item:nth-child(4)').classList.add('active');
+            
+            // Close profile modal if open
+            closeModal('profileModal');
+        }
+        
+        function showReferralPage() {
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('transactionsPage').style.display = 'none';
+            document.getElementById('settingsPage').style.display = 'none';
+            document.getElementById('referralPage').style.display = 'block';
+            
+            // Update active nav item
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('.bottom-nav-item:nth-child(3)').classList.add('active');
+            
+            // Close referral modal if open
+            closeModal('referModal');
+        }
+        
+        function openBundlePurchase(name, price) {
+            document.getElementById('dataBundle').value = name;
+            openModal('dataModal');
+        }
+        
+        function purchaseAirtime() {
+            const phone = document.getElementById('airtimePhone').value;
+            const amount = parseFloat(document.getElementById('airtimeAmount').value);
+            const paymentMethod = document.getElementById('airtimePaymentMethod').value;
+            
+            if (!phone || !amount) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (amount <= 0) {
+                alert('Amount must be greater than 0');
+                return;
+            }
+            
+            if (paymentMethod === 'wallet' && amount > walletBalance) {
+                alert('Insufficient wallet balance');
+                return;
+            }
+            
+            // Process purchase
+            if (paymentMethod === 'wallet') {
+                walletBalance -= amount;
+            }
+            
+            // Add 5 points for the purchase
+            pointsBalance += 5;
+            
+            // Add transaction
+            transactions.push({
+                id: transactions.length + 1,
+                type: 'airtime',
+                title: `Airtime Purchase to ${phone}`,
+                amount: -amount,
+                date: new Date(),
+                icon: 'fa-mobile-alt',
+                color: '#e74c3c'
+            });
+            
+            updateBalances();
+            renderRecentTransactions();
+            renderAllTransactions();
+            closeModal('airtimeModal');
+            
+            // Show success banner
+            showSuccessBanner('Airtime Purchase Successful', `${amount} KSH airtime purchased for ${phone}`);
+        }
+        
+        function purchaseData() {
+            const phone = document.getElementById('dataPhone').value;
+            const bundle = document.getElementById('dataBundle').value;
+            const paymentMethod = document.getElementById('dataPaymentMethod').value;
+            
+            if (!phone || !bundle) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Get bundle price from name
+            let amount = 0;
+            if (bundle.includes('50MB')) amount = 20;
+            else if (bundle.includes('100MB')) amount = 50;
+            else if (bundle.includes('500MB')) amount = 100;
+            else if (bundle.includes('1GB')) amount = 500;
+            else if (bundle.includes('5GB')) amount = 1000;
+            
+            if (paymentMethod === 'wallet' && amount > walletBalance) {
+                alert('Insufficient wallet balance');
+                return;
+            }
+            
+            // Process purchase
+            if (paymentMethod === 'wallet') {
+                walletBalance -= amount;
+            }
+            
+            // Add 5 points for the purchase
+            pointsBalance += 5;
+            
+            // Add transaction
+            transactions.push({
+                id: transactions.length + 1,
+                type: 'data',
+                title: `Data Bundle (${bundle}) to ${phone}`,
+                amount: -amount,
+                date: new Date(),
+                icon: 'fa-database',
+                color: '#3498db'
+            });
+            
+            updateBalances();
+            renderRecentTransactions();
+            renderAllTransactions();
+            closeModal('dataModal');
+            
+            // Show success banner
+            showSuccessBanner('Data Purchase Successful', `${bundle} purchased for ${phone}`);
+        }
+        
+        function processDeposit() {
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const phone = document.getElementById('depositPhone').value;
+            
+            if (!amount || !phone) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (amount <= 0) {
+                alert('Amount must be greater than 0');
+                return;
+            }
+            
+            // Process deposit
+            walletBalance += amount;
+            
+            // Add transaction
+            transactions.push({
+                id: transactions.length + 1,
+                type: 'deposit',
+                title: 'Wallet Deposit',
+                amount: amount,
+                date: new Date(),
+                icon: 'fa-wallet',
+                color: '#2ecc71'
+            });
+            
+            updateBalances();
+            renderRecentTransactions();
+            renderAllTransactions();
+            closeModal('depositModal');
+            
+            // Show success banner
+            showSuccessBanner('Deposit Successful', `${amount} KSH deposited to your wallet`);
+        }
+        
+        function showSuccessBanner(title, message) {
+            const banner = document.getElementById('successBanner');
+            document.getElementById('successBannerTitle').textContent = title;
+            document.getElementById('successBannerText').textContent = message;
+            banner.style.display = 'block';
+            
+            setTimeout(() => {
+                banner.style.animation = 'slideOut 0.5s forwards';
+                setTimeout(() => {
+                    banner.style.display = 'none';
+                    banner.style.animation = 'slideIn 0.5s forwards';
+                }, 500);
+            }, 3000);
+        }
+        
+        function openEditProfileModal() {
+            document.getElementById('editName').value = userProfile.name;
+            document.getElementById('editEmail').value = userProfile.email;
+            document.getElementById('editPhone').value = userProfile.phone;
+            document.getElementById('editLocation').value = userProfile.location;
+            document.getElementById('editAvatarPreview').src = userProfile.avatar;
+            openModal('editProfileModal');
+        }
+        
+        function previewEditProfilePicture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('editAvatarPreview').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function uploadProfilePicture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    userProfile.avatar = e.target.result;
+                    updateProfileDisplay();
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function saveProfileChanges() {
+            userProfile.name = document.getElementById('editName').value;
+            userProfile.email = document.getElementById('editEmail').value;
+            userProfile.phone = document.getElementById('editPhone').value;
+            userProfile.location = document.getElementById('editLocation').value;
+            
+            // Update avatar if changed
+            const newAvatar = document.getElementById('editAvatarPreview').src;
+            if (newAvatar !== userProfile.avatar) {
+                userProfile.avatar = newAvatar;
+            }
+            
+            updateProfileDisplay();
+            closeModal('editProfileModal');
+            alert('Profile updated successfully!');
+        }
+        
+        function openSecuritySettings() {
+            openModal('securityModal');
+        }
+        
+        function updatePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match');
+                return;
+            }
+            
+            // In a real app, you would verify current password and update it
+            alert('Password updated successfully!');
+            closeModal('securityModal');
+        }
+        
+        function openNotificationSettings() {
+            document.getElementById('emailNotifications').value = userProfile.notifications.email;
+            document.getElementById('pushNotifications').value = userProfile.notifications.push;
+            document.getElementById('smsNotifications').value = userProfile.notifications.sms;
+            openModal('notificationModal');
+        }
+        
+        function saveNotificationSettings() {
+            userProfile.notifications.email = document.getElementById('emailNotifications').value;
+            userProfile.notifications.push = document.getElementById('pushNotifications').value;
+            userProfile.notifications.sms = document.getElementById('smsNotifications').value;
+            
+            closeModal('notificationModal');
+            alert('Notification settings saved!');
+        }
+        
+        function openHelpSupport() {
+            openModal('helpModal');
+        }
+        
+        function openWhatsApp() {
+            // In a real app, this would open WhatsApp with a pre-filled message          window.open('https://wa.me/+254797762011?text=Hello%20Bingwa%20Support', '_blank');
+            closeModal('helpModal');
+        }
+        
+        function sendSupportEmail() {
+            // In a real app, this would open the default email client
+            window.location.href = 'mailto: mutsotsodan@gmail.com';
+            closeModal('helpModal');
+        }
+        
+        function callSupport() {
+            // In a real app, this would initiate a phone call
+            window.location.href = 'tel:+254797762011';
+            closeModal('helpModal');
+        }
+        
+        function openFAQ() {
+            // In a real app, this would open a FAQ page
+            alert('Opening FAQ page...');
+            closeModal('helpModal');
+        }
+        
+        function confirmLogout() {
+            openModal('logoutModal');
+        }
+        
+        function logout() {
+            // In a real app, this would log the user out and redirect to login page
+            alert('You have been logged out. Redirecting to login page...');
+            closeModal('logoutModal');
+            // window.location.href = 'login.html';
+        }
+        
+        function shareReferralCode() {
+            const referralCode = 'BINGWA123';
+            const shareMessage = `Join me on Bingwa Sokoni! Use my referral code ${referralCode} to get bonus points on your first purchase. Download the app now!`;
+            
+            // Check if the Web Share API is available
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Bingwa Sokoni Referral',
+                    text: shareMessage,
+                    url: 'https://bingwasokoni.com'
+                }).catch(err => {
+                    console.error('Error sharing:', err);
+                    copyToClipboard(shareMessage);
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                copyToClipboard(shareMessage);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('Referral code copied to clipboard: ' + text);
+        }
+        
+        // Add CSS animation for banner
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { top: -100px; opacity: 0; }
+                to { top: 20px; opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { top: 20px; opacity: 1; }
+                to { top: -100px; opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
